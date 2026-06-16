@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Alex Murdock portfolio: web development, DevOps, backend projects, skills, and contact."
+    />
+    <title>Alex Murdock | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@600;800;900&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const view = (params.get("view") || params.get("mode") || "").toLowerCase();
+        const path = window.location.pathname.replace(/\/+$/, "");
+        const personaViews = ["persona", "style", "styled"];
+
+        document.documentElement.dataset.view =
+          personaViews.includes(view) || path.endsWith("/persona") ? "persona" : "professional";
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css?v=dual-view-2026d" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <img src="assets/menu-backdrop.png" alt="" />
+      <div class="ink-wash"></div>
+      <div class="paper-rip paper-rip-one"></div>
+      <div class="paper-rip paper-rip-two"></div>
+      <div class="halftone"></div>
+      <div class="speed-lines"></div>
+    </div>
+
+    <header class="command-header">
+      <a class="brand" href="#profile" aria-label="Alex Murdock profile">
+        <span class="brand-icon">AM</span>
+        <span class="brand-copy">
+          <span>Portfolio</span>
+          <strong>Alex Murdock</strong>
+        </span>
+      </a>
+
+      <div class="system-plate" aria-hidden="true">
+        <span>Command</span>
+        <strong>Select</strong>
+      </div>
+
+      <nav class="command-menu" aria-label="Portfolio sections">
+        <button
+          class="command-item is-active"
+          data-command="profile"
+          data-index="01"
+          type="button"
+        >
+          Profile
+        </button>
+        <button class="command-item" data-command="work" data-index="02" type="button">
+          Work
+        </button>
+        <button class="command-item" data-command="skills" data-index="03" type="button">
+          Stats
+        </button>
+        <button class="command-item" data-command="contact" data-index="04" type="button">
+          Contact
+        </button>
+      </nav>
+    </header>
+
+    <main class="portfolio-shell">
+      <aside class="identity-card" aria-label="Alex Murdock summary">
+        <div class="portrait-frame" aria-hidden="true">
+          <div class="hand-mark">
+            <span class="finger finger-one"></span>
+            <span class="finger finger-two"></span>
+            <span class="finger finger-three"></span>
+            <span class="palm"></span>
+          </div>
+          <div class="portrait-cut">
+            <span class="hair"></span>
+            <span class="face"></span>
+            <span class="glasses"></span>
+            <span class="coat"></span>
+          </div>
+          <span class="slash"></span>
+        </div>
+
+        <div class="identity-copy">
+          <p class="kicker">Thief Profile</p>
+          <h1>Alex<br />Murdock</h1>
+          <p>
+            Computer Science student and Jr Web Developer building web apps,
+            backend APIs, and Docker-powered development workflows.
+          </p>
+        </div>
+
+        <dl class="stat-list">
+          <div>
+            <dt>Role</dt>
+            <dd>Jr Web Dev</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>DevOps</dd>
+          </div>
+          <div>
+            <dt>Base</dt>
+            <dd>Western MA</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <section class="screen-deck" aria-live="polite">
+        <article class="screen is-visible" data-screen="profile" id="profile">
+          <span class="screen-note">Don&apos;t Look Away</span>
+          <div class="screen-heading">
+            <p class="chapter">01 / Profile</p>
+            <h2>Steal the Spotlight</h2>
+          </div>
+
+          <div class="profile-grid">
+            <section class="mission-panel" aria-label="Portfolio introduction">
+              <p>
+                I build practical software systems across the stack: web
+                interfaces, FastAPI backends, PostgreSQL databases, Docker
+                Compose environments, and SEO-minded site improvements.
+              </p>
+              <div class="action-strip">
+                <button class="action-button primary" data-command="work" type="button">
+                  View Work
+                </button>
+                <a class="action-button secondary" href="#contact">Send Card</a>
+              </div>
+            </section>
+
+            <section class="calling-card" aria-label="Portfolio focus areas">
+              <span class="card-label">Battle Plan</span>
+              <ul>
+                <li>Pandabugs web dev</li>
+                <li>SEO traffic +250%</li>
+                <li>UMass CS B.S.</li>
+                <li>GCC CS A.S.</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+
+        <article class="screen" data-screen="work" id="work">
+          <span class="screen-note">Select Target</span>
+          <div class="screen-heading">
+            <p class="chapter">02 / Work</p>
+            <h2>Case Files</h2>
+          </div>
+
+          <div class="project-grid">
+            <a class="project-card project-red" href="#work" aria-label="Grab-N-Go / Minute Meals project summary">
+              <span class="project-number">01</span>
+              <div class="project-art" aria-hidden="true">
+                <span></span>
+              </div>
+              <h3>Minute Meals</h3>
+              <p>
+                DevOps lead for a full-stack campus food ordering app with a
+                Dockerized frontend, backend, database, and reverse proxy.
+              </p>
+              <ul>
+                <li>Docker</li>
+                <li>FastAPI</li>
+                <li>PostgreSQL</li>
+              </ul>
+            </a>
+
+            <a class="project-card project-yellow" href="#work" aria-label="Badge Bucks project summary">
+              <span class="project-number">02</span>
+              <div class="project-art" aria-hidden="true">
+                <span></span>
+              </div>
+              <h3>Badge Bucks</h3>
+              <p>
+                Co-developed a Google Apps Script workflow for employee point
+                tracking, account updates, and automated email notifications.
+              </p>
+              <ul>
+                <li>Apps Script</li>
+                <li>Forms API</li>
+                <li>Sheets API</li>
+              </ul>
+            </a>
+
+            <a class="project-card project-cyan" href="#work" aria-label="Seamstress project summary">
+              <span class="project-number">03</span>
+              <div class="project-art" aria-hidden="true">
+                <span></span>
+              </div>
+              <h3>Seamstress</h3>
+              <p>
+                Hack(Her)413 backend project integrating job-search and AI APIs
+                to support automated role discovery and matching.
+              </p>
+              <ul>
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>Gemini API</li>
+              </ul>
+            </a>
+
+            <a class="project-card project-yellow" href="#work" aria-label="StatTheSpire project summary">
+              <span class="project-number">04</span>
+              <div class="project-art" aria-hidden="true">
+                <span></span>
+              </div>
+              <h3>StatTheSpire</h3>
+              <p>
+                C++ statistics tool for Slay the Spire that uses Monte Carlo
+                graph search to attempt automated play.
+              </p>
+              <ul>
+                <li>C++</li>
+                <li>Monte Carlo</li>
+                <li>Graph Search</li>
+              </ul>
+            </a>
+          </div>
+        </article>
+
+        <article class="screen" data-screen="skills" id="skills">
+          <span class="screen-note">Check Stats</span>
+          <div class="screen-heading">
+            <p class="chapter">03 / Stats</p>
+            <h2>Confidant Skills</h2>
+          </div>
+
+          <div class="skills-layout">
+            <div class="skill-board" aria-label="Skill levels">
+              <div class="skill-row">
+                <span>Python / Backend</span>
+                <meter min="0" max="100" value="92">92%</meter>
+              </div>
+              <div class="skill-row">
+                <span>TypeScript / Web</span>
+                <meter min="0" max="100" value="88">88%</meter>
+              </div>
+              <div class="skill-row">
+                <span>Docker / DevOps</span>
+                <meter min="0" max="100" value="86">86%</meter>
+              </div>
+              <div class="skill-row">
+                <span>SQL / Databases</span>
+                <meter min="0" max="100" value="82">82%</meter>
+              </div>
+            </div>
+
+            <div class="tool-cloud" aria-label="Tools and technologies">
+              <span>Python</span>
+              <span>TypeScript</span>
+              <span>C++</span>
+              <span>C#</span>
+              <span>SQL</span>
+              <span>HTML/CSS</span>
+              <span>FastAPI</span>
+              <span>Vite</span>
+              <span>Docker Compose</span>
+              <span>Nginx</span>
+              <span>PostgreSQL</span>
+              <span>JavaScript</span>
+              <span>GitHub</span>
+              <span>DigitalOcean</span>
+              <span>Google Apps Script</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="screen" data-screen="contact" id="contact">
+          <span class="screen-note">Send Card</span>
+          <div class="screen-heading">
+            <p class="chapter">04 / Contact</p>
+            <h2>Calling Card</h2>
+          </div>
+
+          <div class="contact-grid">
+            <p>
+              Based in Westhampton, MA and studying Computer Science at UMass
+              Amherst. Reach out for web development, backend, DevOps, or IT
+              support opportunities.
+            </p>
+            <div class="contact-actions" aria-label="Contact links">
+              <a class="action-button primary" href="mailto:amurdock1214@gmail.com">Email</a>
+              <a class="action-button secondary" href="tel:+14133200630">Call</a>
+              <a
+                class="action-button secondary"
+                href="https://github.com/MurdockMakes"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Alex Murdock</span>
+      <span>Portfolio 2026</span>
+    </footer>
+
+    <script src="script.js?v=dual-view-2026d"></script>
+  </body>
+</html>
