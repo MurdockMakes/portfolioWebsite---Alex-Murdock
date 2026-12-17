@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Turn photos into 16-bit RPG scenes in your browser. Choose a palette, adjust the pixels, and save a PNG.">
+    <meta name="theme-color" content="#fffbee">
+    <title>Pixel Studio · Alex Murdock</title>
+    <link rel="icon" href="../assets/heart.svg">
+    <link rel="stylesheet" href="../base.css">
+    <link rel="stylesheet" href="studio.css">
+    <script src="sample.js" defer></script>
+    <script src="renderer.js" defer></script>
+    <script src="studio.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="bar wrap">
+        <a href="../index.html" class="brand"><img src="../assets/heart.svg" alt="">MurdockMakes</a>
+        <a href="../index.html" class="text-link back">
+          <svg width="18" height="18" viewBox="0 0 9 9" fill="currentColor" aria-hidden="true"><path d="M0 4h1V3h1V2h1V1h2v1H4v1H3v1h6v1H3v1h1v1h1v1H3V7H2V6H1V5H0z"/></svg>
+          <span>Back to </span>portfolio
+        </a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Pixel Studio</h1>
+          <p>Turn a photo into a ’90s RPG scene. Your image stays in this browser.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="text-link" id="example" hidden>Use sample</button>
+          <button type="button" class="button" id="open">
+            <svg width="20" height="20" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M4 0h2v1h1v1h1v1h1v1H7V3H6v4H4V3H3v1H1V3h1V2h1V1h1zM0 6h1v3h8V6h1v4H0z"/></svg>
+            Open image
+          </button>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose an image" hidden>
+        </div>
+      </div>
+      <noscript>Pixel Studio needs JavaScript to process photos locally.</noscript>
+      <p id="error" role="alert" hidden></p>
+      <div class="studio">
+        <section class="viewer panel" aria-label="Image preview">
+          <div class="toolbar">
+            <strong id="filename">Pioneer Valley</strong>
+            <button id="compare" type="button" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><path d="M8 0h2v18H8zM0 3h6v2H2v8h4v2H0zM12 3h6v12h-6z"/></svg>
+              Compare
+            </button>
+          </div>
+          <div class="stage">
+            <div class="picture" id="picture">
+              <canvas id="art" role="img" aria-label="Pixel art preview"></canvas>
+              <img alt="Original photo" id="original" hidden>
+              <div id="wipe" hidden>
+                <div class="divider" aria-hidden="true"></div>
+                <input type="range" min="0" max="100" value="50" id="split" aria-label="Percentage of original image shown">
+              </div>
+            </div>
+            <div class="drop">Drop to open</div>
+          </div>
+          <div class="toolbar below">
+            <span id="info"></span>
+            <span id="hint">Drop or paste a JPG, PNG or WebP</span>
+            <label class="frame">Crop
+              <select id="frame" form="settings">
+                <option value="full">Full image</option>
+                <option value="banner">Banner</option>
+                <option value="square">Square</option>
+              </select>
+            </label>
+          </div>
+        </section>
+        <form class="panel settings" id="settings">
+          <div class="toolbar">
+            <h2>Adjustments</h2>
+            <button type="reset" class="text-link">Reset</button>
+          </div>
+          <div class="controls">
+            <fieldset>
+              <legend>Palette</legend>
+              <div id="palettes">
+                <label><input type="radio" name="palette" value="summer" checked><span>Summer</span></label>
+                <label><input type="radio" name="palette" value="sunset"><span>Sunset</span></label>
+                <label><input type="radio" name="palette" value="midnight"><span>Midnight</span></label>
+                <label><input type="radio" name="palette" value="pocket"><span>Pocket</span></label>
+              </div>
+            </fieldset>
+            <div class="range" id="position-control" hidden>
+              <label for="position">Crop position</label>
+              <output for="position" id="position-value"></output>
+              <input type="range" id="position" min="0" max="100" value="50">
+            </div>
+            <div class="range">
+              <label for="detail">Detail</label>
+              <output for="detail" id="detail-value"></output>
+              <input type="range" id="detail" min="48" max="512" step="16" value="336">
+            </div>
+            <div class="range">
+              <label for="light">Brightness</label>
+              <output for="light" id="light-value"></output>
+              <input type="range" id="light" min="-50" max="50" value="10">
+            </div>
+            <div class="range">
+              <label for="dither">Dithering</label>
+              <output for="dither" id="dither-value"></output>
+              <input type="range" id="dither" min="0" max="100" value="28">
+            </div>
+            <div class="range">
+              <label for="ink">Outlines</label>
+              <output for="ink" id="ink-value"></output>
+              <input type="range" id="ink" min="0" max="100" value="32">
+            </div>
+            <div class="export">
+              <label for="scale">Export size</label>
+              <select id="scale">
+                <option value="1">1×</option>
+                <option value="2">2×</option>
+                <option value="4" selected>4×</option>
+                <option value="8">8×</option>
+              </select>
+              <button class="button primary" id="save" type="button" disabled>
+                <svg width="20" height="20" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M4 0h2v4h1V3h2v1H8v1H7v1H6v1H4V6H3V5H2V4H1V3h2v1h1zM0 7h1v2h8V7h1v3H0z"/></svg>
+                Download PNG
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <p id="credit">Sample cropped from <a href="https://commons.wikimedia.org/wiki/File:Pioneer_Valley_South_From_Mt._Sugarloaf.jpg">Pioneer Valley South From Mt. Sugarloaf</a> by BenFrantzDale. The sample and its pixel versions are licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+      <p role="status" id="status" class="sr-only"></p>
+    </main>
+  </body>
+</html>
