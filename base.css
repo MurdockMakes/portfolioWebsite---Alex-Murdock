@@ -71,14 +71,13 @@ svg { flex-shrink: 0; }
   background: var(--paper);
   border-bottom: var(--border);
 }
-.bar, .brand, .button, .text-link, .section-title {
+.bar, .button, .text-link, .section-title {
   display: flex;
   gap: .65rem;
   align-items: center;
 }
 .bar { min-height: 78px; justify-content: space-between; }
 .brand { text-decoration: none; font-size: 2.2rem; white-space: nowrap; }
-.brand img { width: 34px; height: 30px; image-rendering: pixelated; }
 .button {
   display: inline-flex;
   justify-content: center;
@@ -122,8 +121,7 @@ svg { flex-shrink: 0; }
 @media (max-width: 760px) {
   .wrap { width: 91%; }
   .bar { min-height: 68px; }
-  .brand { font-size: 1.9rem; gap: .45rem; }
-  .brand img { width: 27px; height: 24px; }
+  .brand { font-size: 1.9rem; }
   .button.small { padding-inline: .8rem; }
   .section-title { gap: .6rem; }
 }
@@ -133,8 +131,6 @@ svg { flex-shrink: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .brand:hover img { animation: pulse .45s steps(3); }
-  @keyframes pulse { 50% { transform: scale(1.15); } }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
